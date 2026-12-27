@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Venus</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #0b1216;
+            color: #f4f5ed;
+        }
+
+        body {
+            box-sizing: border-box;
+            max-width: 900px;
+            min-height: 100vh;
+            margin: 0 auto;
+            padding: clamp(1rem, 4vw, 2.5rem);
+        }
+
+        header {
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 5vw, 2.5rem);
+            letter-spacing: -0.04em;
+        }
+
+        p {
+            color: #b8c4c2;
+            line-height: 1.5;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: end;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-picker {
+            display: grid;
+            gap: 0.45rem;
+            font-weight: 600;
+        }
+
+        #file {
+            max-width: 100%;
+            color: #d4ddda;
+        }
+
+        button {
+            min-height: 2.75rem;
+            border: 1px solid #a8db76;
+            border-radius: 0.35rem;
+            padding: 0.65rem 1rem;
+            background: #a8db76;
+            color: #172016;
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c3ec8b;
+        }
+
+        button:disabled {
+            border-color: #65756a;
+            background: #65756a;
+            cursor: wait;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #ffd166;
+            outline-offset: 3px;
+        }
+
+        #audio {
+            display: block;
+            width: 100%;
+            margin-bottom: 1.25rem;
+        }
+
+        #game {
+            display: block;
+            width: 100%;
+            height: auto;
+            border: 1px solid #35454a;
+            border-radius: 0.35rem;
+            touch-action: manipulation;
+        }
+
+        .game-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.75rem 1rem;
+            margin-top: 0.75rem;
+        }
+
+        #score {
+            margin: 0 auto 0 0;
+            color: #ffd166;
+            font-weight: 700;
+        }
+
+        #game-status,
+        #cover-status {
+            margin: 0.6rem 0 0;
+        }
+
+        #visualizer {
+            display: block;
+            width: 100%;
+            height: 5rem;
+            margin-top: 1rem;
+            border-bottom: 1px solid #35454a;
+        }
+
+        .caption {
+            margin-top: 0.4rem;
+            font-size: 0.875rem;
+        }
+
+        @media (max-width: 520px) {
+            .controls {
+                grid-template-columns: 1fr;
+                align-items: stretch;
+            }
+
+            #start-game,
+            #flap {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Venus</h1>
+        <p>Choose a song, then flap through obstacles that appear on bass eats.</p>
+    </header>
+
+    <div class="controls">
+        <label class="file-picker" for="file">
+            Choose a song
+            <input type="file" id="file" accept="audio/*">
+        </label>
+        <button type="button" id="start-game">Start game</button>
+    </div>
+    <audio id="audio" controls aria-label="Song playback"></audio>
+
+    <canvas id="game" width="800" height="360" role="img" aria-label="Flappy Bird style game. Use Space, the Up Arrow, or the flap button to fly between obstacles.">
+    </canvas>
+    <div class="game-controls">
+        <button type="button" id="flap">Flap</button>
+        <p id="score" aria-live="polite">Score: 0</p>
+    </div>
+    <p id="game-status" role="status" aria-live="polite"></p>
+    <p id="cover-status" class="caption" role="status" aria-live="polite">Visualizer bars use the embedded cover color when available.</p>
+    <canvas id="visualizer" width="800" height="80" role="img" aria-label="Live frequency visualizer for the playing song"></canvas>
+
+    <script src="audio-metadata.js"></script>
+    <script src="song-analysis.js"></script>
+    <script src="song-game.js"></script>
+</body>
+</html>
